@@ -15,7 +15,7 @@ module Pardot
         def query(params)
           result = get "/do/query", params, "result"
           result["total_results"] = result["total_results"].to_i if result["total_results"]
-          activities = result["visitorActivity"]
+          activities = result["visitor_activity"]
           if activities.is_a?(Array)
             activities.each { |activity| add_activity_type(activity) }
           elsif activities.is_a?(Hash)
@@ -37,12 +37,12 @@ module Pardot
           record
         end
 
-        def get(path, params = {}, result = "visitorActivity")
+        def get(path, params = {}, result = "visitor_activity")
           response = @client.get "visitorActivity", path, params
           result ? response[result] : response
         end
 
-        def post(path, params = {}, result = "visitorActivity")
+        def post(path, params = {}, result = "visitor_activity")
           response = @client.post "visitorActivity", path, params
           result ? response[result] : response
         end

@@ -12,16 +12,16 @@ describe Pardot::Objects::VisitorActivities do
           %(<?xml version="1.0" encoding="UTF-8"?>\n<rsp stat="ok" version="1.0">
             <result>
               <total_results>2</total_results>
-              <visitorActivity>
+              <visitor_activity>
                 <type>11</type>
                 <type_name>Email</type_name>
                 <details>Some details</details>
-              </visitorActivity>
-              <visitorActivity>
+              </visitor_activity>
+              <visitor_activity>
                 <type>1</type>
                 <type_name>Click</type_name>
                 <details>More details</details>
-              </visitorActivity>
+              </visitor_activity>
             </result>
           </rsp>)
         end
@@ -30,7 +30,7 @@ describe Pardot::Objects::VisitorActivities do
           fake_get "/api/visitorActivity/version/3/do/query?id_greater_than=200&format=simple", sample_results
 
           expect(client.visitor_activities.query(id_greater_than: 200)).to eq({"total_results" => 2,
-                                                                                "visitorActivity" => [
+                                                                                "visitor_activity" => [
                                                                                   {"type" => "11",
                                                                                    "type_name" => "Email",
                                                                                    "activity_type" => "Open",
@@ -47,18 +47,18 @@ describe Pardot::Objects::VisitorActivities do
           single_result = %(<?xml version="1.0" encoding="UTF-8"?>\n<rsp stat="ok" version="1.0">
             <result>
               <total_results>1</total_results>
-              <visitorActivity>
+              <visitor_activity>
                 <type>36</type>
                 <type_name>Email</type_name>
                 <details>Indirect bounce</details>
-              </visitorActivity>
+              </visitor_activity>
             </result>
           </rsp>)
           fake_get "/api/visitorActivity/version/3/do/query?id_greater_than=200&format=simple", single_result
 
           result = client.visitor_activities.query(id_greater_than: 200)
-          expect(result["visitorActivity"]["activity_type"]).to eq("Indirect Bounce")
-          expect(result["visitorActivity"]["type_name"]).to eq("Email")
+          expect(result["visitor_activity"]["activity_type"]).to eq("Indirect Bounce")
+          expect(result["visitor_activity"]["type_name"]).to eq("Email")
           assert_authorization_header auth_manager
         end
 
@@ -66,16 +66,16 @@ describe Pardot::Objects::VisitorActivities do
           unknown_result = %(<?xml version="1.0" encoding="UTF-8"?>\n<rsp stat="ok" version="1.0">
             <result>
               <total_results>1</total_results>
-              <visitorActivity>
+              <visitor_activity>
                 <type>99</type>
                 <type_name>Something New</type_name>
                 <details>Mystery</details>
-              </visitorActivity>
+              </visitor_activity>
             </result>
           </rsp>)
           fake_get "/api/visitorActivity/version/3/do/query?id_greater_than=200&format=simple", unknown_result
 
-          expect(client.visitor_activities.query(id_greater_than: 200)["visitorActivity"]["activity_type"]).to eq("Unknown")
+          expect(client.visitor_activities.query(id_greater_than: 200)["visitor_activity"]["activity_type"]).to eq("Unknown")
           assert_authorization_header auth_manager
         end
       end
@@ -84,11 +84,11 @@ describe Pardot::Objects::VisitorActivities do
         def sample_results
           %(<?xml version="1.0" encoding="UTF-8"?>
           <rsp stat="ok" version="1.0">
-            <visitorActivity>
+            <visitor_activity>
               <type>13</type>
               <type_name>Email</type_name>
               <details>More details</details>
-            </visitorActivity>
+            </visitor_activity>
           </rsp>)
         end
 
